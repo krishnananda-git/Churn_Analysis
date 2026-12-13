@@ -24,7 +24,7 @@ Telco Customer Churn (Kaggle, IBM sample data): **7,043 customers** and 20 featu
 5. **Built an interactive dashboard** in Power BI with KPI cards, charts and slicers.
 
 ## Dashboard
-![Dashboard](images/dashboard_overview.png)
+![Dashboard](dashboard/dashboard_overview.png)
 
 ## Key Findings
 | Finding | Number |
@@ -51,11 +51,16 @@ These results show **associations, not proven causes**. Several features overlap
 ## Repository Structure
 ```
 customer-churn-analysis/
-├── data/          raw dataset
-├── sql/           01_cleaning.sql, 02_analysis.sql
-├── notebooks/     churn_eda.ipynb
-├── dashboard/     churn_dashboard.pbix, dashboard PDF
-├── images/        dashboard screenshot and EDA charts
+data/
+├── Raw_data/
+│   ├── IT_customer_churn.xlsx     
+│   └── Telco_churn.csv              
+└── Processed_daat/
+    └── telco_clean.csv              
+├── SQL/           telco_sql_analysis.sql
+├── Notebook/     churn_eda.ipynb
+├── dashboard/     churn_dashboard.pbix ,dashboard_overview.png
+├── images/         EDA charts
 └── README.md
 ```
 
