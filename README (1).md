@@ -66,6 +66,6 @@ data/
 
 ## How to Reproduce
 1. Create a MySQL database (`churn_db`) and import the dataset into a `telco_churn` table.
-2. Run `sql/01_cleaning.sql` to build `telco_clean`, then `sql/02_analysis.sql` for the segment analysis.
-3. Open `notebooks/churn_eda.ipynb`, enter your MySQL password when prompted, and run the cells.
+2. Run `telco_sql_analysis` to build `telco_clean`and for the segment analysis.
+3. Open `Notebook/churn_eda.ipynb`, enter your MySQL password when prompted, and run the cells.
 4. Open `dashboard/churn_dashboard.pbix` in Power BI Desktop.
