@@ -39,6 +39,31 @@ Telco Customer Churn (Kaggle, IBM sample data): **7,043 customers** and 20 featu
 
 Even among month-to-month customers only, electronic check users churn at **53.7%**, versus about 32 to 34% for other payment methods, so payment method matters beyond contract type.
 
+## Predictive Model
+Trained logistic regression and random forest models on 80% of customers
+and tested them on the remaining 20% (1,409 customers).
+
+| Model | ROC-AUC | Churn Recall | Churn Precision |
+|---|---|---|---|
+| Logistic Regression | 0.842 | 0.786 | 0.507 |
+| Random Forest | 0.846 | 0.786 | 0.537 |
+
+The models performed almost the same, so logistic regression was chosen
+for its explainability. It catches about 79% of churners.
+
+Customers were scored and grouped into risk segments:
+
+| Segment | Customers | Actual churn rate |
+|---|---|---|
+| Low | 3,594 | 6.7% |
+| Medium | 1,668 | 30.6% |
+| High | 1,781 | 62.8% |
+
+The High-risk segment is 25% of customers but holds about 60% of all
+churners, so retention offers can be targeted at it first.
+
+![Churn drivers](images/churn_drivers.png)
+
 ## Recommendations
 - Offer discounts or perks to move **month-to-month customers onto annual contracts**.
 - Build a **first-year onboarding and check-in programme**, since nearly half of early customers leave.
@@ -46,7 +71,17 @@ Even among month-to-month customers only, electronic check users churn at **53.7
 - **Bundle tech support** for fiber optic customers, who show the highest churn.
 
 ## Limitations
-These results show **associations, not proven causes**. Several features overlap (for example, contract type and payment method), so a predictive model would be the next step to measure each factor's independent effect.
+
+- The SQL and Python findings show **associations, not proven causes**. The
+  model predicts who is likely to leave, but it can't prove that a discount
+  would keep them. Retention offers should be tested (for example with an A/B test).
+- The dataset is a **single snapshot** with no dates, so churn trends over time
+  can't be analysed.
+- Risk segments were scored on the full dataset, including customers the model
+  trained on, so they look slightly better than they would on new customers.
+  Model performance (ROC-AUC 0.84, 79% recall) is reported on the held-out test set.
+- Some features move together (tenure, monthly charges and total charges),
+  so individual model coefficients for those should not be read literally.
 
 ## Repository Structure
 ```
@@ -56,7 +91,7 @@ data/
 │   ├── IT_customer_churn.xlsx     
 │   └── Telco_churn.csv              
 └── Processed_daat/
-    └── telco_clean.csv              
+    └── telco_clean.csv             
 ├── SQL/           telco_sql_analysis.sql
 ├── Notebook/     churn_eda.ipynb
 ├── dashboard/     churn_dashboard.pbix ,dashboard_overview.png
